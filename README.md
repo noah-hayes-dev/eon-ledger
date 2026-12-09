@@ -6,6 +6,8 @@ You give it a goal and a public source. Each time it runs ("a tick") it looks at
 
 This is version 0.1.3. It is small. The list below is everything it does.
 
+**[Try it in the browser](https://noah-hayes-dev.github.io/eon-ledger/)** first if you only have a minute: it runs this code against Hacker News and Wikipedia in the page, and catches up on checks it missed while you were away.
+
 ## What it does today
 
 - Keeps goals in a local SQLite database (add, list, show, cancel).
@@ -59,9 +61,11 @@ python3 -m unittest discover -s tests -t . -v
 
 The tests use a fake fetcher and need no network. Each test gets its own state directory.
 
+Verified on 9 Dec 2026: **130 tests, all passing, Python 3.10.12, 11.5 s.**
+
 ## Known limits
 
-- Tested by hand on Python 3.10.12. CI runs the suite on 3.10, 3.11, 3.12 and 3.13: 46 runs, all green, the last on 2026-12-05.
+- Tested by hand on Python 3.10.12. CI runs the same suite on 3.10, 3.11, 3.12 and 3.13: the newest run, #47 on 9 Dec 2026, passed.
 - A source that changes its format will make a check fail. EON reports this, it does not guess.
 - The Wikipedia source uses English Wikipedia only.
 
